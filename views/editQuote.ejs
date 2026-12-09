@@ -9,27 +9,30 @@
                 <div class="col-10">
                     <h2>Edit Quote</h2>
                     <hr>
-                    <form method="POST" action="/quote/edit">
-                        <input type="hidden" name="quoteId" value="<%=quoteInfo[0].quoteId%>">
-                        Quote: <br>
-                        <textarea id="quote" name="quote" rows="4" cols="50">
-                            <%=quoteInfo[0].quote%>
-                        </textarea><br>
-                        Author: <br>
-                        <select name="authorId" id="authorId" class="form-select">
-                            <% for (let author of authors) { %>
-                                <option value="<%= author.authorId %>"
-                                    <%= author.authorId == quoteInfo[0].authorId ? 'selected' : '' %>>
-                                    <%= author.firstName %> <%= author.lastName %>
-                                </option>
-                            <% } %>
-                        </select>
-                        Category: <br>
-                        <input type="text" name="category" value="<%= quoteInfo[0].category %>"><br>
-                        Number of Likes: <br>
-                        <input type="number" name="likes" min="0" value="<%= quoteInfo[0].likes %>"><br>
-                        <button>Edit Quote</button>
-                    </form>
+                    <div class="card mb-4">
+                        <div class="card-header">Edit Quote</div>
+                        <div class="card-body">
+                            <form method="POST" action="/quote/edit">
+                                <input type="hidden" name="quoteId" value="<%=quoteInfo[0].quoteId%>">
+                                <label for="quote" class="form-label">Quote:</label>
+                                <textarea id="quote" name="quote" rows="4" cols="50" class="form-control"><%=quoteInfo[0].quote%></textarea>
+                                <label for="authorId" class="form-label">Author:</label>
+                                <select name="authorId" id="authorId" class="form-select">
+                                    <% for (let author of authors) { %>
+                                        <option value="<%= author.authorId %>"
+                                            <%= author.authorId == quoteInfo[0].authorId ? 'selected' : '' %>>
+                                            <%= author.firstName %> <%= author.lastName %>
+                                        </option>
+                                    <% } %>
+                                </select>
+                                <label for="category" class="form-label">Category:</label>
+                                <input type="text" name="category" value="<%= quoteInfo[0].category %>" id="category" class="form-control">
+                                <label for="likes" class="form-label">Number of Likes:</label>
+                                <input type="number" name="likes" min="0" value="<%= quoteInfo[0].likes %>" id="likes" class="form-control">
+                                <button class="btn btn-primary">Edit Quote</button>
+                            </form>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
