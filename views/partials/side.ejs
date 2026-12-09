@@ -1,0 +1,9 @@
+<div class="col-2">
+    <div class="list-group" id="list-tab" role="tablist">
+      <a class="list-group-item list-group-item-action <%= currentPath === '/' ? 'active' : '' %>" id="list-home-list" data-bs-toggle="list" href="/" role="tab" aria-controls="list-home">Home</a>
+      <a class="list-group-item list-group-item-action <%= currentPath === '/authors' ? 'active' : '' %>" id="list-profile-list" data-bs-toggle="list" href="/authors" role="tab" aria-controls="list-profile">All Authors</a>
+      <a class="list-group-item list-group-item-action <%= currentPath === '/author/new' ? 'active' : '' %>" id="list-messages-list" data-bs-toggle="list" href="/author/new" role="tab" aria-controls="list-messages">Add Author</a>
+      <a class="list-group-item list-group-item-action <%= currentPath === '/quotes' ? 'active' : '' %>" id="list-settings-list" data-bs-toggle="list" href="/quotes" role="tab" aria-controls="list-settings">All Quotes</a>
+      <a class="list-group-item list-group-item-action <%= currentPath === '/quote/new' ? 'active' : '' %>" id="list-settings-list" data-bs-toggle="list" href="/quote/new" role="tab" aria-controls="list-settings">Add Quote</a>
+    </div>
+</div>

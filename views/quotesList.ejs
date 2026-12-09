@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include('partials/head.ejs') %>
+    <body>
+        <%- include('partials/header.ejs') %>
+        <div class="container-fluid px-0">
+            <div class="row g-0">
+                <%- include('partials/side.ejs') %>
+                <div class="col-10">
+                    <h2> Update/Delete Quotes </h2>
+                    <hr>
+                    <% for (i=0; i < quotes.length; i++) { %>
+                        <a href="/quote/edit?quoteId=<%=quotes[i].quoteId%>">UPDATE</a>
+                        <a href="/quote/delete?quoteId=<%=quotes[i].quoteId%>">DELETE</a>
+                        <%=quotes[i].quote%><br>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+        <%- include('partials/footer.ejs') %>
+    </body>
+</html>

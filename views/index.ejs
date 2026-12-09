@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include('partials/head.ejs') %>
+    <body>
+        <%- include('partials/header.ejs') %>
+        <div class="container-fluid px-0">
+            <div class="row g-0">
+                <%- include('partials/side.ejs') %>
+                <div class="col-10">
+                    <h2>Famous Quotes - Admin Section</h2>
+                    <hr>
+                    <div class="row">
+                        <form action="/author/new">
+                            <div class="col-lg-6 col-xl-3 mb-4">
+                                <button>
+                                    <div class="card bg-primary text-white h-100">
+                                          <div class="card-body">
+                                              <div class="d-flex justify-content-between align-items-center">
+                                                  <div class="me-3">
+                                                      <div class="text-white-75 small">Add Authors</div>
+                                                  </div>
+                                              </div>
+                                          </div>
+                                        <div class="card-footer d-flex align-items-center justify-content-between small"></div>
+                                    </div>
+                                </button>
+                            </div>
+                        </form>
+                        <form action="/quote/new">
+                            <div class="col-lg-6 col-xl-3 mb-4">
+                                <button>
+                                    <div class="card bg-danger text-white h-100">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="me-3">
+                                                    <div class="text-white-75 small">Add Quotes</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-footer d-flex align-items-center justify-content-between small"></div>
+                                    </div>
+                                </button>
+                            </div>
+                        </form>
+                        <form action="/authors">
+                            <div class="col-lg-6 col-xl-3 mb-4">
+                                <button>
+                                    <div class="card bg-warning text-white h-100">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="me-3">
+                                                    <div class="text-white-75 small">List Authors</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-footer d-flex align-items-center justify-content-between small"></div>
+                                    </div>
+                                </button>
+                            </div>
+                        </form>
+                        <form action="/quotes">
+                            <div class="col-lg-6 col-xl-3 mb-4">
+                                <button>
+                                    <div class="card bg-success text-white h-100">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="me-3">
+                                                    <div class="text-white-75 small">List Quotes</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-footer d-flex align-items-center justify-content-between small"></div>
+                                    </div>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <%- include('partials/footer.ejs') %>
+    </body>
+</html>

@@ -1,0 +1,30 @@
+.list-group-item:first-child, .list-group-item:last-child {
+    border-radius: 0;
+}
+
+.list-group {
+    min-height: 100vh;
+    border-right: 1px solid #dee2e6;
+}
+
+#logo {
+    max-width: 300px;
+}
+
+h2 {
+  font-size: 1.4rem;
+}
+
+.col-10 {
+    padding: 20px;
+}
+
+button {
+    border: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.btn {
+    margin-top: 10px;
+}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include('partials/head.ejs') %>
+    <body>
+        <%- include('partials/header.ejs') %>
+        <div class="container-fluid px-0">
+            <div class="row g-0">
+                <%- include('partials/side.ejs') %>
+                <div class="col-10">
+                    <h2>Adding a new Quote</h2>
+                    <hr>
+                    <form method="POST" action="/quote/new">
+                        Quote: <br>
+                        <textarea id="quote" name="quote" rows="4" cols="50">
+                        </textarea><br>
+                        Author: <br>
+                        <select name="authorId" id="authorId" class="form-select">
+                            <% for (author of authors) { %>
+                                <option value="<%= author.authorId %>">
+                                    <%= author.firstName %> <%= author.lastName %>
+                                </option>
+                            <% } %>
+                        </select><br>
+                        Category: <br>
+                        <input type="text" name="category"><br>
+                        Number of Likes: <br>
+                        <input type="number" name="likes" min="0"><br>
+                        <button>Add Quote</button>
+                    </form>
+                    <% if (typeof message != "undefined"){ %>
+                             <h3><%=message%></h3>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+        <%- include('partials/footer.ejs') %>
+    </body>
+</html>

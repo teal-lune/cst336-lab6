@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include('partials/head.ejs') %>
+    <body>
+        <%- include('partials/header.ejs') %>
+        <div class="container-fluid px-0">
+            <div class="row g-0">
+                <%- include('partials/side.ejs') %>
+                <div class="col-10">
+                    <h2> Update/Delete Authors </h2>
+                    <hr>
+                    <% for (i=0; i < authors.length; i++) { %>
+                        <a href="/author/edit?authorId=<%=authors[i].authorId%>">UPDATE</a>
+                        <a href="/author/delete?authorId=<%=authors[i].authorId%>">DELETE</a>
+                        <%=authors[i].firstName%>
+                        <%=authors[i].lastName%> <br>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+        <%- include('partials/footer.ejs') %>
+    </body>
+</html>

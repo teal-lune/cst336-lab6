@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include('partials/head.ejs') %>
+    <body>
+        <%- include('partials/header.ejs') %>
+        <div class="container-fluid px-0">
+            <div class="row g-0">
+                <%- include('partials/side.ejs') %>
+                <div class="col-10">
+                    <h2>Edit Quote</h2>
+                    <hr>
+                    <form method="POST" action="/quote/edit">
+                        <input type="hidden" name="quoteId" value="<%=quoteInfo[0].quoteId%>">
+                        Quote: <br>
+                        <textarea id="quote" name="quote" rows="4" cols="50">
+                            <%=quoteInfo[0].quote%>
+                        </textarea><br>
+                        Author: <br>
+                        <select name="authorId" id="authorId" class="form-select">
+                            <% for (let author of authors) { %>
+                                <option value="<%= author.authorId %>"
+                                    <%= author.authorId == quoteInfo[0].authorId ? 'selected' : '' %>>
+                                    <%= author.firstName %> <%= author.lastName %>
+                                </option>
+                            <% } %>
+                        </select>
+                        Category: <br>
+                        <input type="text" name="category" value="<%= quoteInfo[0].category %>"><br>
+                        Number of Likes: <br>
+                        <input type="number" name="likes" min="0" value="<%= quoteInfo[0].likes %>"><br>
+                        <button>Edit Quote</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <%- include('partials/footer.ejs') %>
+    </body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include('partials/head.ejs') %>
+    <body>
+        <%- include('partials/header.ejs') %>
+        <div class="container-fluid px-0">
+            <div class="row g-0">
+                <%- include('partials/side.ejs') %>
+                <div class="col-10">
+                    <h2>Updating Author Data</h2>
+                    <hr>
+                    <form method="POST" action="/author/edit">
+                        <input type="hidden" name="authorId" value="<%=authorInfo[0].authorId%>">
+                        First Name:
+                        <input type="text" name="fName" value="<%=authorInfo[0].firstName%>">
+                        <br>
+                        Last Name:
+                        <input type="text" name="lName" value="<%=authorInfo[0].lastName%>">
+                        <br>
+                        Date of Birth:
+                        <input type="date" name="dob"  value="<%=authorInfo[0].dobISO%>">
+                        <br>
+                        Date of Death:
+                        <input type="date" name="dod"  value="<%=authorInfo[0].dodISO%>">
+                        <br>
+                        Sex:
+                        <input type="radio" name="sex" value="M"
+                        <% if (authorInfo[0].sex == "M") { %>
+                            checked
+                        <% } %>
+                        > Male
+                        <input type="radio" name="sex" value="F"
+                        <% if (authorInfo[0].sex == "F") { %>
+                            checked
+                        <% } %>
+                        > Female
+                        <br>
+                        Profession: <br>
+                        <input type="text" name="profession" value="<%=authorInfo[0].profession%>"><br>
+                        Country: <br>
+                        <input type="text" name="country" value="<%=authorInfo[0].country%>"><br>
+                        Portrait URL: <br>
+                        <input type="url" name="portrait" value="<%=authorInfo[0].portrait%>"><br>
+                        Bio: <br>
+                        <textarea id="biography" name="biography" rows="4" cols="50"><%=authorInfo[0].biography%></textarea><br>
+                        <button>Update Author</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <%- include('partials/footer.ejs') %>
+    </body>
+</html>
