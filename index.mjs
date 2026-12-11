@@ -140,7 +140,7 @@ app.post("/author/edit", async function(req, res){
               req.body.sex, req.body.profession, req.body.country,
               req.body.portrait, req.body.biography, req.body.authorId];
     const [rows] = await pool.query(sql,params);
-    res.redirect("/authors", {"currentPath": req.path});
+    res.redirect("/authors");
 });
 
 app.post("/quote/edit", async function(req, res){
@@ -154,7 +154,7 @@ app.post("/quote/edit", async function(req, res){
     let params = [req.body.quote,
               req.body.authorId, req.body.category, req.body.likes, req.body.quoteId];
     const [rows] = await pool.query(sql,params);
-    res.redirect("/quotes", {"currentPath": req.path});
+    res.redirect("/quotes");
 });
 
 app.get("/author/delete", async function(req, res){
@@ -165,7 +165,7 @@ app.get("/author/delete", async function(req, res){
                WHERE authorId =  ?`;
 
     const [rows] = await pool.query(sql, [authorId]);
-    res.redirect("/authors", {"currentPath": req.path});
+    res.redirect("/authors");
 });
 
 app.get("/quote/delete", async function(req, res){
@@ -176,7 +176,7 @@ app.get("/quote/delete", async function(req, res){
                WHERE quoteId =  ?`;
 
     const [rows] = await pool.query(sql, [quoteId]);
-    res.redirect("/quotes", {"currentPath": req.path});
+    res.redirect("/quotes");
 });
 
 app.get("/dbTest", async(req, res) => {
